@@ -6,7 +6,7 @@ Independent English-question / Arabic-interface practice app, prepared for Moham
 Open `index.html` directly in a modern browser. No installation or API key is required. For updates, serve the folder with `python -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000`, or enable GitHub Pages on the main branch/root.
 
 ## Included content
-- 538 practice instances: **38 original written scenarios plus 500 numerical variants generated from 10 original templates**. These are not 538 independent past-exam questions.
+- 1614 practice instances: **114 original written scenarios plus 1500 numerical variants generated from 30 original templates**. These are not 1614 independent past-exam questions.
 - 38 topic labels, including consolidation/control, accounting standards, ethics, the conceptual framework and sustainability. Coverage is introductory and uneven; no claim of covering every syllabus learning outcome.
 - One original timed mock of four compulsory 25-mark questions / 195 minutes: consolidation, treatments and ethics, revenue, and colleague queries.
 - Exact-result numeric scoring, visible formula workings after submission, and rubric-based self/teacher assessment for written responses. There is no AI examiner or automated semantic grading.
