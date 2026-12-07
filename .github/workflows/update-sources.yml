@@ -5,9 +5,13 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: study-resource-monitor
+  cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -15,6 +19,23 @@ jobs:
           python-version: '3.12'
       - name: Check public publisher pages
         run: python refresh_sources.py
+      - name: Refresh Academy hosted source metadata and verify readback
+        env:
+          ACADEMY_MONITOR_URL: https://dipifr-academy-mohamed.butteryroadrunner32.chatgpt.site/api/resources
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 40 "$ACADEMY_MONITOR_URL" -o /tmp/academy-check.json
+          curl --fail --silent --show-error --retry 2 --max-time 40 "$ACADEMY_MONITOR_URL" -o /tmp/academy-readback.json
+          python - <<'PY'
+          import json
+          first = json.load(open('/tmp/academy-check.json'))
+          second = json.load(open('/tmp/academy-readback.json'))
+          assert first.get('checked_at'), first
+          assert first['checked_at'] == second.get('checked_at'), 'Resource check was not persisted'
+          assert len(second.get('checks', [])) == 3, second
+          print('Academy metadata persisted:', second['checked_at'])
+          for check in second['checks']:
+              print(check['status'], check['url'], len(check.get('links', [])))
+          PY
       - name: Save metadata if changed
         run: |
           git config user.name "DipIFR resource monitor"
