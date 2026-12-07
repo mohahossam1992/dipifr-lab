@@ -1,0 +1,86 @@
+{
+  "checked_at": "2026-12-07T08:08:21.747080+00:00",
+  "resources": [
+    {
+      "title": "global website",
+      "url": "https://www.accaglobal.com/gb/en/student/exam-support-resources/dipifr-study-resources/past-examinations.html",
+      "category": "Discovered resource link",
+      "license": "External link only; no republication permission inferred.",
+      "note": "Automatically indexed from a publisher page; applicability to June 2027 requires review.",
+      "status": "Listed on publisher page; target not separately checked",
+      "discovered_from": "https://www.accaglobal.com/gb/en/student/exam-support-resources/dipifr-study-resources/past-examinations.html",
+      "last_seen": "2026-12-07T08:08:21.747080+00:00"
+    },
+    {
+      "title": "global website",
+      "url": "https://www.accaglobal.com/gb/en/student/exam-support-resources/dipifr-study-resources/dipifr-syllabus-study-guide.html",
+      "category": "Discovered resource link",
+      "license": "External link only; no republication permission inferred.",
+      "note": "Automatically indexed from a publisher page; applicability to June 2027 requires review.",
+      "status": "Listed on publisher page; target not separately checked",
+      "discovered_from": "https://www.accaglobal.com/gb/en/student/exam-support-resources/dipifr-study-resources/dipifr-syllabus-study-guide.html",
+      "last_seen": "2026-12-07T08:08:21.747080+00:00"
+    },
+    {
+      "title": "global website",
+      "url": "https://www.accaglobal.com/gb/en/student/exam-support-resources/dipifr-study-resources/examiners-reports.html",
+      "category": "Discovered resource link",
+      "license": "External link only; no republication permission inferred.",
+      "note": "Automatically indexed from a publisher page; applicability to June 2027 requires review.",
+      "status": "Listed on publisher page; target not separately checked",
+      "discovered_from": "https://www.accaglobal.com/gb/en/student/exam-support-resources/dipifr-study-resources/examiners-reports.html",
+      "last_seen": "2026-12-07T08:08:21.747080+00:00"
+    },
+    {
+      "title": "Open Platform",
+      "url": "https://cbe.samehzidan.com/",
+      "category": "Discovered resource link",
+      "license": "External link only; no republication permission inferred.",
+      "note": "Automatically indexed from a publisher page; applicability to June 2027 requires review.",
+      "status": "Listed on publisher page; target not separately checked",
+      "discovered_from": "https://www.samehzidan.com/",
+      "last_seen": "2026-12-07T08:08:21.747080+00:00"
+    },
+    {
+      "title": "Visit Website Now",
+      "url": "https://exams.samehzidan.com",
+      "category": "Discovered resource link",
+      "license": "External link only; no republication permission inferred.",
+      "note": "Automatically indexed from a publisher page; applicability to June 2027 requires review.",
+      "status": "Listed on publisher page; target not separately checked",
+      "discovered_from": "https://www.samehzidan.com/",
+      "last_seen": "2026-12-07T08:08:21.747080+00:00"
+    }
+  ],
+  "checks": [
+    {
+      "url": "https://www.accaglobal.com/gb/en/student/exam-support-resources/dipifr-study-resources/past-examinations.html",
+      "status": "ok",
+      "last_successful_check": "2026-12-07T08:08:21.747080+00:00",
+      "link_index_hash": "32e6d3c85e7651020b879ad9624ffea293b69509c074c4c010af1a14a1a5659c",
+      "link_index_changed": false
+    },
+    {
+      "url": "https://www.accaglobal.com/gb/en/student/exam-support-resources/dipifr-study-resources/dipifr-syllabus-study-guide.html",
+      "status": "ok",
+      "last_successful_check": "2026-12-07T08:08:21.747080+00:00",
+      "link_index_hash": "3270f8c32fdf20e3e83029511e16f5d9f41eb3cb1d672a03aa092198fc99cc56",
+      "link_index_changed": false
+    },
+    {
+      "url": "https://www.accaglobal.com/gb/en/student/exam-support-resources/dipifr-study-resources/examiners-reports.html",
+      "status": "ok",
+      "last_successful_check": "2026-12-07T08:08:21.747080+00:00",
+      "link_index_hash": "521f931670a54c40da698619b30c2803802759df9df2c366830fba2b23b851b2",
+      "link_index_changed": false
+    },
+    {
+      "url": "https://www.samehzidan.com/",
+      "status": "ok",
+      "last_successful_check": "2026-12-07T08:08:21.747080+00:00",
+      "link_index_hash": "4c8459e0215908b929fabfee2d7b58d4dbe54dfc55eab6919cf80f717dc66811",
+      "link_index_changed": false
+    }
+  ],
+  "note": "Metadata-only monitor. Scheduled checks may fail; inspect per-source status. No automatic technical validation or full question ingestion."
+}
