@@ -6,9 +6,11 @@ Independent English-question / Arabic-interface practice app, prepared for Moham
 Open `index.html` directly in a modern browser. No installation or API key is required. For updates, serve the folder with `python -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000`, or enable GitHub Pages on the main branch/root.
 
 ## Included content
-- 1614 practice instances: **114 original written scenarios plus 1500 numerical variants generated from 30 original templates**. These are not 1614 independent past-exam questions.
+- 1652 practice instances: **114 original written scenarios, 1500 numerical variants generated from 30 original templates, and 38 multiple-choice concept checks**. These are not 1652 independent past-exam questions. Exact prompt duplicates are checked; number variants are explicitly labelled as variants.
 - 38 topic labels, including consolidation/control, accounting standards, ethics, the conceptual framework and sustainability. Coverage is introductory and uneven; no claim of covering every syllabus learning outcome.
-- One original timed mock of four compulsory 25-mark questions / 195 minutes: consolidation, treatments and ethics, revenue, and colleague queries.
+- Three original timed mocks (A, B, C), each four compulsory 25-mark questions / 195 minutes. Select a paper before starting; each attempt snapshots its questions and saves a separately named result.
+- A learning tab with 38 original Arabic teaching overviews, 76 worked examples, concept flow diagrams, selected numeric visualisations and a separate read-lesson tracker. These are introductory/intermediate learning notes, not exhaustive standard-by-standard textbooks.
+- 38 supplementary MCQs show the correct answer and explanations for every alternative immediately after the first choice. The first choice is locked for that attempt and is used for scoring when saved. MCQs are not the live DipIFR exam format.
 - Exact-result numeric scoring, visible formula workings after submission, and rubric-based self/teacher assessment for written responses. There is no AI examiner or automated semantic grading.
 - A local answer history, latest-attempt completion/mastery statistics, bookmarks, configurable topic order and JSON backup/restore.
 - A text-only workings grid and safe arithmetic calculator. This is not the official ACCA interface or a full spreadsheet engine.
@@ -16,7 +18,7 @@ Open `index.html` directly in a modern browser. No installation or API key is re
 ## Progress definitions
 Completion = distinct practice questions with saved assessments / questions currently in the bank. Mastery = questions whose latest saved practice assessment is at least 70% / questions in the bank. The 70% value is an internal study target, not an ACCA rule. Mock and external-paper results appear separately and do not inflate question-bank completion. Self-assessed marks influence mastery and mock totals. A 50% mock total is compared with the published exam pass threshold but is not a prediction of a real result.
 
-An exam has an absolute deadline; refresh/closing the page does not pause it. Client-side timers are for practice, not proctoring. Repeating the same mock produces the same questions. Answers are included in the downloaded source and can be inspected by a determined user.
+An exam has an absolute deadline; refresh/closing the page does not pause it. Client-side timers are for practice, not proctoring. Repeating a selected mock produces the same questions; choose A, B or C for different original scenarios. Answers are included in the downloaded source and can be inspected by a determined user.
 
 ## Sources and rights
 `bank.json` contains the resource catalogue, original questions and original solutions. Official ACCA exam/syllabus links, three open-textbook catalogue links, and user-selected Sameh Zidan links are provided externally. No ACCA or Sameh Zidan questions, teaching files, logos or course content have been copied into the bank. Prior examinations are not automatically current with the June 2027 syllabus. Some open textbooks compare IFRS with Canadian ASPE and may use older standards: verify the exact edition and licence before importing any exercise.
@@ -37,6 +39,7 @@ Answers and progress are saved in browser localStorage and are not deliberately 
 
 ## Development validation
 - `node tests/test_engine.cjs`
+- Optional DOM checks: `npm install` then `npm test` (jsdom is a development dependency only)
 - `python -m unittest discover -s tests -p 'test_*.py' -v`
 - `node --check ui.js`
 - `python build.py`
