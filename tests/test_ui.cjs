@@ -1,0 +1,17 @@
+const {JSDOM,VirtualConsole}=require('jsdom');const fs=require('fs');const assert=require('node:assert/strict');
+const errors=[];const vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.message));
+const dom=new JSDOM(fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8'),{runScripts:'dangerously',url:'https://local.test/',virtualConsole:vc,beforeParse(w){w.fetch=async()=>({ok:false,status:404});w.confirm=()=>true;}});
+const w=dom.window,d=w.document;const click=s=>{let e=d.querySelector(s);assert(e,'Missing '+s);e.click();};const value=(s,v,event='input')=>{let e=d.querySelector(s);e.value=v;e.dispatchEvent(new w.Event(event));};
+assert(d.querySelector('h1').textContent.includes('كل محاولة'));
+click('[data-page="practice"]');value('#topic-filter','IAS 16','change');value('#kind-filter','numeric','change');click('[data-question="N01-1"]');value('#answer-number','20000');click('#reveal');click('#save-practice');assert.equal(w.eval('state.history[0].total'),4);
+assert.equal(JSON.parse(w.localStorage.getItem('dipifr-lab-v1')).history.length,1);
+click('[data-page="mock"]');click('#start-exam');value('[data-field="goodwill"]','160');value('#mock-text','Consolidation workings');
+w.eval('state.exam.deadline=Date.now()-1;submitExam()');assert(d.querySelector('#mock-text').disabled);
+click('[data-mock-index="3"]');assert.equal(d.querySelectorAll('.mock-self').length,5);click('#archive-exam');assert.equal(w.eval('state.history.filter(x=>x.type==="mock").length'),1);
+click('[data-page="resources"]');assert(d.body.textContent.includes('Sameh Zidan'));value('#external-title','June 2024 Q1');value('#external-score','18');value('#external-max','25');click('[data-action="save-external"]');assert.equal(w.eval('state.history.filter(x=>x.type==="external").length'),1);
+click('[data-page="lessons"]');assert.equal(d.querySelectorAll('.lesson-sections article').length,4);assert(d.querySelector('svg'));click('#lesson-done');assert.equal(w.eval('state.lessonDone.length'),1);value('#lesson-select','IFRS 15','change');assert(d.querySelector('.allocation'));click('[data-lesson-practice="IFRS 15"]');assert.equal(d.querySelector('#topic-filter').value,'IFRS 15');
+value('#kind-filter','mcq','change');assert.equal(d.querySelectorAll('[data-choice]').length,4);click('[data-choice="0"]');assert(d.querySelector('.feedback'));assert.equal(d.querySelectorAll('.choice.correct').length,1);assert(d.querySelector('[data-choice="0"]').disabled);click('#save-practice');assert.equal(w.eval('state.history.filter(h=>h.questionId?.startsWith("QCM")).length'),1);
+click('[data-page="mock"]');value('#mock-paper','B','change');click('#start-exam');assert.equal(w.eval('state.exam.paperId'),'B');assert.equal(w.eval('state.exam.questions[0].id'),'MB1');w.eval('submitExam()');click('#archive-exam');assert.equal(w.eval('state.history.filter(h=>h.type==="mock").at(-1).title'),'Original Mock B');
+click('[data-page="settings"]');value('#topic-order','IFRS 15, IAS 16');click('#save-order');assert.equal(w.eval('state.order[0]'),'IFRS 15');
+assert.equal(errors.length,0,errors.join('\n'));console.log('Lessons, instant answer feedback, first-choice marking and mock selection passed. DOM interaction checks passed: practice marking, local persistence, mock start, response storage, submit lock, written rubrics, archive, external resource result and custom topic ordering.');
+dom.window.close();
