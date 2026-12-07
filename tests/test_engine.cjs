@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');const fs=require('node:fs');const E=require('../engine.js');const bank=JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../bank.json'),'utf8'));
 E.validateBank(bank);
-assert.equal(bank.questions.length,1614);
+assert.equal(bank.questions.length,1652);
 assert.equal(bank.mocks.reduce((s,q)=>s+q.marks,0),100);
 assert.equal(E.number(''),null);assert.equal(E.number('   '),null);assert.equal(E.number('0'),0);assert.equal(E.number('NaN'),null);assert.equal(E.number('1,000'),null);assert.equal(E.number('١٢٫٥'),12.5);
 assert.equal(E.mark('',{expected:0,marks:5,tolerance:.01}),0);assert.equal(E.mark('0',{expected:0,marks:5,tolerance:.01}),5);
@@ -20,3 +20,24 @@ assert.equal(E.score(bank.mocks[3],{},[5,5,5,5,5],'').total,0);
 assert.equal(bank.mocks[1].fields[1].expected,100*(0.2*1000+0.1*3000));
 assert.equal(bank.questions.filter(q=>q.kind==='written').length,114);
 assert.equal(bank.questions.filter(q=>q.kind==='numeric').length,1500);
+
+// Supplemental MCQs are keyed, blank answers cannot score, and all 3 papers total 100.
+for(const q of bank.questions.filter(q=>q.kind==='mcq')){
+ assert.equal(E.score(q,{choice:q.correctIndex}).total,2);
+ assert.equal(E.score(q,{choice:(q.correctIndex+1)%4}).total,0);
+ assert.equal(E.score(q,{}).total,0);
+}
+assert.equal(bank.lessons.length,38);
+assert.equal(new Set(bank.lessons.map(l=>l.id)).size,38);
+for(const paper of bank.mockPapers){assert.equal(paper.questions.reduce((s,q)=>s+q.marks,0),100);for(const q of paper.questions){const answers=Object.fromEntries(q.fields.map(f=>[f.key,String(f.expected)]));assert.equal(E.score(q,answers,q.rubric.map(r=>r.marks),'Written attempt').total,25);}}
+// Independent workings for additional mock papers.
+const B=bank.mockPapers.find(p=>p.id==='B').questions;
+assert.equal(B[0].fields.find(f=>f.key==='profit').expected,2800-1625-430-60-150);
+assert.equal(B[0].fields.find(f=>f.key==='nci').expected,(1000-600-150-20-50)*.2);
+const C=bank.mockPapers.find(p=>p.id==='C').questions;
+assert.equal(C[0].fields.find(f=>f.key==='assets').expected,1500+872.5+187.5+1000);
+assert.ok(Math.abs(C[2].fields.find(f=>f.key==='ppe').expected+C[2].fields.find(f=>f.key==='intangible').expected-520)<.01);
+console.log('Additional checks passed: 38 keyed MCQs, 38 unique lessons, 2 extra papers and independent workings.');
+
+assert.equal(new Set(bank.questions.map(q=>q.prompt.replace(/\s+/g,' ').trim().toLowerCase())).size,bank.questions.length);
+assert.equal(bank.lessons.reduce((n,l)=>n+l.examples.length,0),76);
